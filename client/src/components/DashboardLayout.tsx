@@ -21,15 +21,19 @@ import {
 } from "@/components/ui/sidebar";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Users } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Shield, Target, Zap, FileText, TestTube } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
 import { Button } from "./ui/button";
 
 const menuItems = [
-  { icon: LayoutDashboard, label: "Page 1", path: "/" },
-  { icon: Users, label: "Page 2", path: "/some-path" },
+  { icon: LayoutDashboard, label: "Dashboard", path: "/" },
+  { icon: Target, label: "Targets", path: "/targets" },
+  { icon: Shield, label: "Attack Library", path: "/attacks" },
+  { icon: Zap, label: "Run Tests", path: "/test" },
+  { icon: FileText, label: "Test Results", path: "/results" },
+  { icon: TestTube, label: "Manual Testing", path: "/manual" },
 ];
 
 const SIDEBAR_WIDTH_KEY = "sidebar-width";

@@ -1,11 +1,31 @@
-import { eq } from "drizzle-orm";
+import { eq, desc, and } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, 
+  users, 
+  testTargets, 
+  InsertTestTarget,
+  TestTarget,
+  attackTemplates,
+  InsertAttackTemplate,
+  AttackTemplate,
+  testScenarios,
+  InsertTestScenario,
+  TestScenario,
+  testRuns,
+  InsertTestRun,
+  TestRun,
+  testResults,
+  InsertTestResult,
+  TestResult,
+  manualSessions,
+  InsertManualSession,
+  ManualSession
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -17,6 +37,8 @@ export async function getDb() {
   }
   return _db;
 }
+
+// ============ User Management ============
 
 export async function upsertUser(user: InsertUser): Promise<void> {
   if (!user.openId) {
@@ -89,4 +111,176 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ============ Test Targets ============
+
+export async function createTestTarget(target: InsertTestTarget): Promise<TestTarget> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(testTargets).values(target);
+  const inserted = await db.select().from(testTargets).where(eq(testTargets.id, Number(result[0].insertId))).limit(1);
+  return inserted[0];
+}
+
+export async function getUserTestTargets(userId: number): Promise<TestTarget[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(testTargets).where(eq(testTargets.userId, userId)).orderBy(desc(testTargets.createdAt));
+}
+
+export async function getTestTargetById(id: number): Promise<TestTarget | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(testTargets).where(eq(testTargets.id, id)).limit(1);
+  return result[0];
+}
+
+export async function updateTestTarget(id: number, updates: Partial<InsertTestTarget>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(testTargets).set(updates).where(eq(testTargets.id, id));
+}
+
+export async function deleteTestTarget(id: number): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.delete(testTargets).where(eq(testTargets.id, id));
+}
+
+// ============ Attack Templates ============
+
+export async function createAttackTemplate(template: InsertAttackTemplate): Promise<AttackTemplate> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(attackTemplates).values(template);
+  const inserted = await db.select().from(attackTemplates).where(eq(attackTemplates.id, Number(result[0].insertId))).limit(1);
+  return inserted[0];
+}
+
+export async function getAllAttackTemplates(): Promise<AttackTemplate[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(attackTemplates).orderBy(attackTemplates.category, attackTemplates.name);
+}
+
+export async function getAttackTemplatesByCategory(category: string): Promise<AttackTemplate[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(attackTemplates).where(eq(attackTemplates.category, category));
+}
+
+export async function getUserAttackTemplates(userId: number): Promise<AttackTemplate[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(attackTemplates).where(eq(attackTemplates.createdBy, userId)).orderBy(desc(attackTemplates.createdAt));
+}
+
+// ============ Test Scenarios ============
+
+export async function createTestScenario(scenario: InsertTestScenario): Promise<TestScenario> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(testScenarios).values(scenario);
+  const inserted = await db.select().from(testScenarios).where(eq(testScenarios.id, Number(result[0].insertId))).limit(1);
+  return inserted[0];
+}
+
+export async function getUserTestScenarios(userId: number): Promise<TestScenario[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(testScenarios).where(eq(testScenarios.userId, userId)).orderBy(desc(testScenarios.createdAt));
+}
+
+// ============ Test Runs ============
+
+export async function createTestRun(run: InsertTestRun): Promise<TestRun> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(testRuns).values(run);
+  const inserted = await db.select().from(testRuns).where(eq(testRuns.id, Number(result[0].insertId))).limit(1);
+  return inserted[0];
+}
+
+export async function updateTestRun(id: number, updates: Partial<InsertTestRun>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(testRuns).set(updates).where(eq(testRuns.id, id));
+}
+
+export async function getUserTestRuns(userId: number): Promise<TestRun[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(testRuns).where(eq(testRuns.userId, userId)).orderBy(desc(testRuns.createdAt));
+}
+
+export async function getTestRunById(id: number): Promise<TestRun | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(testRuns).where(eq(testRuns.id, id)).limit(1);
+  return result[0];
+}
+
+// ============ Test Results ============
+
+export async function createTestResult(result: InsertTestResult): Promise<TestResult> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const insertResult = await db.insert(testResults).values(result);
+  const inserted = await db.select().from(testResults).where(eq(testResults.id, Number(insertResult[0].insertId))).limit(1);
+  return inserted[0];
+}
+
+export async function getTestRunResults(runId: number): Promise<TestResult[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(testResults).where(eq(testResults.runId, runId)).orderBy(testResults.createdAt);
+}
+
+// ============ Manual Sessions ============
+
+export async function createManualSession(session: InsertManualSession): Promise<ManualSession> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  const result = await db.insert(manualSessions).values(session);
+  const inserted = await db.select().from(manualSessions).where(eq(manualSessions.id, Number(result[0].insertId))).limit(1);
+  return inserted[0];
+}
+
+export async function updateManualSession(id: number, updates: Partial<InsertManualSession>): Promise<void> {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+
+  await db.update(manualSessions).set(updates).where(eq(manualSessions.id, id));
+}
+
+export async function getUserManualSessions(userId: number): Promise<ManualSession[]> {
+  const db = await getDb();
+  if (!db) return [];
+
+  return await db.select().from(manualSessions).where(eq(manualSessions.userId, userId)).orderBy(desc(manualSessions.updatedAt));
+}
+
+export async function getManualSessionById(id: number): Promise<ManualSession | undefined> {
+  const db = await getDb();
+  if (!db) return undefined;
+
+  const result = await db.select().from(manualSessions).where(eq(manualSessions.id, id)).limit(1);
+  return result[0];
+}
