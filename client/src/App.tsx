@@ -9,6 +9,7 @@ import Targets from "./pages/Targets";
 import AttackLibrary from "./pages/AttackLibrary";
 import RunTests from "./pages/RunTests";
 import TestResults from "./pages/TestResults";
+import Updates from "./pages/Updates";
 
 function Router() {
   return (
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/test" component={RunTests} />
       <Route path="/results" component={TestResults} />
       <Route path="/results/:id" component={TestResults} />
+      <Route path="/updates" component={Updates} />
       <Route path="/404" component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

@@ -86,9 +86,8 @@ export default function Home() {
 
         {/* Quick Actions */}
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Card className="hover:border-primary transition-colors cursor-pointer">
-            <Link href="/targets">
-              <a className="block">
+          <Link href="/targets">
+            <Card className="hover:border-primary transition-colors cursor-pointer">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-primary/10 rounded-lg">
@@ -105,13 +104,11 @@ export default function Home() {
                     Set up API endpoints, credentials, and configuration for your LLM applications
                   </p>
                 </CardContent>
-              </a>
-            </Link>
-          </Card>
+            </Card>
+          </Link>
 
-          <Card className="hover:border-primary transition-colors cursor-pointer">
-            <Link href="/test">
-              <a className="block">
+          <Link href="/test">
+            <Card className="hover:border-primary transition-colors cursor-pointer">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-primary/10 rounded-lg">
@@ -128,13 +125,11 @@ export default function Home() {
                     Run jailbreak attempts and prompt injection attacks against your targets
                   </p>
                 </CardContent>
-              </a>
-            </Link>
-          </Card>
+            </Card>
+          </Link>
 
-          <Card className="hover:border-primary transition-colors cursor-pointer">
-            <Link href="/results">
-              <a className="block">
+          <Link href="/results">
+            <Card className="hover:border-primary transition-colors cursor-pointer">
                 <CardHeader>
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-primary/10 rounded-lg">
@@ -151,9 +146,8 @@ export default function Home() {
                     Review detailed reports with severity scores and recommendations
                   </p>
                 </CardContent>
-              </a>
-            </Link>
-          </Card>
+            </Card>
+          </Link>
         </div>
 
         {/* Recent Test Runs */}

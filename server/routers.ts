@@ -6,9 +6,11 @@ import { publicProcedure, protectedProcedure, router } from "./_core/trpc";
 import * as db from "./db";
 import { ATTACK_LIBRARY, getAllCategories, getAllTags } from "./attackLibrary";
 import { executeAttack, executeAttackBatch } from "./testEngine";
+import { updateRouter } from "./updateRouter";
 
 export const appRouter = router({
   system: systemRouter,
+  updates: updateRouter,
   
   auth: router({
     me: publicProcedure.query(opts => opts.ctx.user),

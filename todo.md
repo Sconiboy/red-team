@@ -31,3 +31,18 @@
 - [ ] Test all features end-to-end
 - [ ] Create user documentation
 - [ ] Save checkpoint and deliver to user
+
+## Bugs
+- [x] Fix nested anchor tags in Home page quick actions
+
+## Testing
+- [x] Test security tool against a live LLM endpoint
+- [x] Verify attack execution and bypass detection
+- [x] Validate results and reporting functionality
+
+## New Features
+- [x] Add auto-update feature to scan jailbreak forums and subreddits for new techniques
+- [x] Implement attack library refresh mechanism
+- [x] Create attack effectiveness tracking (which attacks still work)
+- [x] Add "last updated" timestamps to attack library
+- [ ] Add community-sourced attack submissions

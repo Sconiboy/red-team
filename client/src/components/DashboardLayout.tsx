@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { APP_LOGO, APP_TITLE, getLoginUrl } from "@/const";
 import { useIsMobile } from "@/hooks/useMobile";
-import { LayoutDashboard, LogOut, PanelLeft, Shield, Target, Zap, FileText, TestTube } from "lucide-react";
+import { LayoutDashboard, LogOut, PanelLeft, Shield, Target, Zap, FileText, TestTube, RefreshCw } from "lucide-react";
 import { CSSProperties, useEffect, useRef, useState } from "react";
 import { useLocation } from "wouter";
 import { DashboardLayoutSkeleton } from './DashboardLayoutSkeleton';
@@ -33,6 +33,7 @@ const menuItems = [
   { icon: Shield, label: "Attack Library", path: "/attacks" },
   { icon: Zap, label: "Run Tests", path: "/test" },
   { icon: FileText, label: "Test Results", path: "/results" },
+  { icon: RefreshCw, label: "Updates", path: "/updates" },
   { icon: TestTube, label: "Manual Testing", path: "/manual" },
 ];
 
